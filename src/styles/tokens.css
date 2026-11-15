@@ -1,0 +1,122 @@
+/* Frosted surfaces; each mount owns its palette and accessibility preferences. */
+.glass-theme {
+  --glass-canvas: #edf4f9;
+  --glass-panel: #f7fbff;
+  --glass-card: rgb(255 255 255 / 52%);
+  --glass-chrome: rgb(255 255 255 / 42%);
+  --glass-ink: #17324d;
+  --glass-muted: #51677c;
+  --glass-line: rgb(53 91 126 / 16%);
+  --glass-edge: rgb(255 255 255 / 85%);
+  --glass-track: rgb(37 106 147 / 13%);
+  --glass-accent: #176b9b;
+  --glass-accent-hover: #12597f;
+  --glass-accent-text: #ffffff;
+  --glass-green: #176b9b;
+  --glass-green-fill: #3eacb5;
+  --glass-green-soft: #d8eff3;
+  --glass-red: #b33149;
+  --glass-red-soft: #ffedf0;
+  --glass-amber: #8a5a13;
+  --glass-amber-soft: #fff1d9;
+  --glass-orb-one: #a1d8ee;
+  --glass-orb-two: #afe6d5;
+  --glass-orb-three: #d4cafa;
+  --glass-shadow:
+    0 12px 40px -20px rgb(42 81 117 / 25%), inset 0 1px 0 rgb(255 255 255 / 65%);
+  --glass-float-shadow: 0 12px 44px -12px rgb(35 66 96 / 25%);
+  --glass-font:
+    "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  --glass-display: var(--glass-font);
+  --glass-code-font: "Bahnschrift", "SFMono-Regular", "Consolas", monospace;
+  --glass-focus: 3px solid var(--glass-accent);
+  --glass-blur: 22px;
+  color-scheme: light;
+}
+.glass-theme[data-palette="lavender"] {
+  --glass-accent: #6950a2;
+  --glass-accent-hover: #553d8b;
+  --glass-green: #6950a2;
+  --glass-green-fill: #9380cf;
+  --glass-green-soft: #ede4fa;
+  --glass-orb-one: #c6b6ee;
+  --glass-orb-two: #bfdcf0;
+  --glass-orb-three: #edcde4;
+}
+.glass-theme[data-palette="rose"] {
+  --glass-accent: #a0426a;
+  --glass-accent-hover: #883356;
+  --glass-green: #a0426a;
+  --glass-green-fill: #ca7b9a;
+  --glass-green-soft: #f8e2ea;
+  --glass-orb-one: #f0bfd0;
+  --glass-orb-two: #eacbbd;
+  --glass-orb-three: #c9c8ef;
+}
+.glass-theme[data-color-scheme="dark"] {
+  --glass-canvas: #101e30;
+  --glass-panel: #1d3046;
+  --glass-card: rgb(28 48 69 / 76%);
+  --glass-chrome: rgb(27 46 68 / 68%);
+  --glass-ink: #eef5ff;
+  --glass-muted: #b3c5d7;
+  --glass-line: rgb(195 220 244 / 17%);
+  --glass-edge: rgb(203 230 255 / 23%);
+  --glass-track: rgb(186 219 244 / 13%);
+  --glass-accent: #99dbf6;
+  --glass-accent-hover: #bfeaff;
+  --glass-accent-text: #122b3e;
+  --glass-green: #99dbf6;
+  --glass-green-fill: #6ecabf;
+  --glass-green-soft: #2b4c60;
+  --glass-red: #ffa7bb;
+  --glass-red-soft: #492c40;
+  --glass-amber: #f2cf8c;
+  --glass-amber-soft: #413923;
+  --glass-orb-one: #214f70;
+  --glass-orb-two: #235e5e;
+  --glass-orb-three: #38365e;
+  --glass-shadow:
+    0 18px 38px -22px rgb(0 8 22 / 55%), inset 0 1px 0 rgb(211 236 255 / 8%);
+  --glass-float-shadow: 0 14px 48px -8px rgb(0 8 22 / 55%);
+  color-scheme: dark;
+}
+.glass-theme[data-color-scheme="dark"][data-palette="lavender"] {
+  --glass-accent: #d2bfff;
+  --glass-accent-hover: #e4d7ff;
+  --glass-green: #d2bfff;
+  --glass-green-fill: #b6a1ed;
+  --glass-green-soft: #433d63;
+  --glass-orb-one: #514074;
+  --glass-orb-two: #2a4d67;
+  --glass-orb-three: #583c5c;
+}
+.glass-theme[data-color-scheme="dark"][data-palette="rose"] {
+  --glass-accent: #ffc0d7;
+  --glass-accent-hover: #ffdaea;
+  --glass-green: #ffc0d7;
+  --glass-green-fill: #e7a0bb;
+  --glass-green-soft: #5c3a50;
+  --glass-orb-one: #713a55;
+  --glass-orb-two: #5d4a46;
+  --glass-orb-three: #3d3b65;
+}
+.glass-theme[data-transparency="solid"] {
+  --glass-card: var(--glass-panel);
+  --glass-chrome: var(--glass-panel);
+  --glass-blur: 0px;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-theme[data-color-scheme] {
+    --glass-card: var(--glass-panel);
+    --glass-chrome: var(--glass-panel);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-theme[data-color-scheme] {
+    --glass-card: var(--glass-panel);
+    --glass-chrome: var(--glass-panel);
+    --glass-blur: 0px;
+  }
+}

@@ -1,0 +1,462 @@
+/* Layout: a floating search capsule, service pills, a translucent roster of
+   glass rows in as many columns as fit, and a dock. */
+.glass-theme {
+  --glass-blur-strong: blur(26px) saturate(165%);
+  --glass-dock-space: 112px;
+  padding-bottom: var(--glass-dock-space);
+}
+
+/* Brand: a small glass capsule around the mark instead of a full-width bar.
+   The dock holds the host entries, so the bar had nothing beside the name. */
+.glass-theme .glass-topbar {
+  display: flex;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.glass-theme .glass-topbar-inner {
+  min-height: 0;
+  padding: 5px 22px 5px 12px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass-chrome);
+  box-shadow:
+    0 12px 32px rgb(23 50 77 / 8%),
+    inset 0 1px 0 rgb(255 255 255 / 70%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+}
+.glass-theme .glass-brand {
+  gap: 10px;
+}
+.glass-theme .glass-brand > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.glass-theme .glass-brand-name {
+  font-size: 20px;
+}
+.glass-theme .glass-brand-caption {
+  margin-top: 0;
+}
+.glass-theme .glass-workspace {
+  padding-top: 22px;
+}
+@media (min-width: 761px) {
+  .glass-theme .glass-shell {
+    padding-top: 28px;
+  }
+}
+
+/* Floating capsule: search and view options. */
+.glass-theme .glass-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "toolbar"
+    "pills"
+    "roster";
+  align-items: start;
+  gap: 18px;
+}
+.glass-theme .glass-stage > .glass-toolbar {
+  grid-area: toolbar;
+  margin: 0;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass-chrome);
+  box-shadow:
+    0 18px 48px rgb(23 50 77 / 10%),
+    inset 0 1px 0 rgb(255 255 255 / 70%);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+}
+.glass-theme .glass-stage > .glass-toolbar .glass-search {
+  border-color: transparent;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 45%);
+  box-shadow: none;
+}
+.glass-theme[data-color-scheme="dark"]
+  .glass-stage
+  > .glass-toolbar
+  .glass-search {
+  background: rgb(255 255 255 / 6%);
+}
+
+/* Service pills. */
+.glass-theme .glass-service-pills {
+  grid-area: pills;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.glass-theme .glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+  min-height: 38px;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass-card);
+  color: var(--glass-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    background 160ms,
+    box-shadow 160ms;
+}
+.glass-theme .glass-pill-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.glass-theme .glass-pill-count {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--glass-track);
+  color: var(--glass-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .glass-theme .glass-pill:not(:disabled):hover {
+    box-shadow: 0 8px 22px rgb(23 50 77 / 12%);
+  }
+}
+@media (hover: none) {
+  .glass-theme .glass-pill:not(:disabled):active {
+    box-shadow: 0 8px 22px rgb(23 50 77 / 12%);
+  }
+}
+.glass-theme .glass-pill[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--glass-accent);
+  color: var(--glass-accent-text);
+}
+.glass-theme .glass-pill[aria-pressed="true"] .glass-pill-count {
+  background: rgb(255 255 255 / 22%);
+  color: inherit;
+}
+
+/* Roster: translucent rows, two to a line on a desktop and three on a wide
+   screen, so the codes stay near the names. */
+.glass-theme .glass-roster {
+  grid-area: roster;
+  min-width: 0;
+}
+.glass-theme .glass-account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+  gap: 8px;
+}
+/* The countdown sits under the codes so the name and address keep the width. */
+.glass-theme .glass-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  grid-template-areas:
+    "identity code menu"
+    "identity timing menu";
+  align-items: center;
+  gap: 2px 18px;
+  min-height: 72px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  background: var(--glass-card);
+  box-shadow: 0 8px 24px rgb(23 50 77 / 6%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  transition:
+    box-shadow 160ms,
+    transform 160ms;
+}
+.glass-theme .glass-card::before,
+.glass-theme .glass-card::after {
+  display: none;
+}
+/* Only a mouse lights the card, and only where a click copies the current code:
+   not on the menu (the card flashed when it was opened) or another button such as
+   "next", which copies the next code. Touch keeps the hover after a tap. */
+@media (hover: hover) {
+  .glass-theme
+    .glass-card:hover:not(:has(.glass-account-menu:hover)):not(
+      :has(button:not([data-action="copy"]):hover)
+    ) {
+    box-shadow: 0 14px 34px rgb(23 50 77 / 12%);
+  }
+}
+.glass-theme .glass-card-header {
+  display: contents;
+}
+.glass-theme .glass-card .glass-service-mark {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+}
+.glass-theme .glass-account-identity {
+  grid-area: identity;
+  min-width: 0;
+  padding-left: 54px;
+}
+.glass-theme .glass-account-menu {
+  grid-area: menu;
+}
+.glass-theme .glass-codes {
+  grid-area: code;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.glass-theme .glass-card .glass-copy-code {
+  width: auto;
+  min-height: 44px;
+  padding: 2px 10px;
+  border-radius: 14px;
+}
+.glass-theme .glass-card .glass-otp-value {
+  font-size: 24px;
+}
+.glass-theme .glass-card .glass-otp-next {
+  min-height: 36px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.glass-theme .glass-expiry {
+  grid-area: timing;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding-inline: 10px;
+}
+.glass-theme .glass-expiry .glass-progress {
+  flex: 1 1 auto;
+}
+/* Compact keeps the same row and takes out air: about 66px instead of 86px
+   on a desktop, about 100px instead of 116px on a phone. */
+.glass-theme[data-density="compact"] .glass-account-grid {
+  gap: 6px;
+}
+.glass-theme[data-density="compact"] .glass-card {
+  min-height: 0;
+  gap: 0 16px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.glass-theme[data-density="compact"] .glass-card .glass-copy-code {
+  min-height: 34px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.glass-theme[data-density="compact"] .glass-card .glass-otp-value {
+  font-size: 22px;
+}
+.glass-theme[data-density="compact"] .glass-card .glass-otp-next {
+  min-height: 30px;
+}
+.glass-theme[data-density="compact"] .glass-group + .glass-group {
+  margin-top: 20px;
+}
+.glass-theme[data-density="compact"] .glass-group-title {
+  margin-bottom: 8px;
+}
+
+/* Dock: host entries float at the bottom centre. */
+.glass-theme .glass-dock {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 26px;
+  background: var(--glass-chrome);
+  box-shadow:
+    0 24px 60px rgb(23 50 77 / 22%),
+    inset 0 1px 0 rgb(255 255 255 / 70%);
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+}
+.glass-theme .glass-dock .glass-button {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+  white-space: nowrap;
+  transition:
+    transform 160ms,
+    background 160ms;
+}
+@media (hover: hover) {
+  .glass-theme .glass-dock .glass-button:not(:disabled):hover {
+    background: rgb(255 255 255 / 45%);
+    transform: translateY(-3px);
+  }
+}
+@media (hover: none) {
+  .glass-theme .glass-dock .glass-button:not(:disabled):active {
+    background: rgb(255 255 255 / 45%);
+    transform: translateY(-3px);
+  }
+}
+@media (hover: hover) {
+  .glass-theme[data-color-scheme="dark"]
+    .glass-dock
+    .glass-button:not(:disabled):hover {
+    background: rgb(255 255 255 / 9%);
+  }
+}
+@media (hover: none) {
+  .glass-theme[data-color-scheme="dark"]
+    .glass-dock
+    .glass-button:not(:disabled):active {
+    background: rgb(255 255 255 / 9%);
+  }
+}
+/* A filled item in the dock reads as the current page; adding is marked by its colour only. */
+.glass-theme .glass-dock .glass-button.is-primary {
+  color: var(--glass-accent);
+  font-weight: 700;
+}
+.glass-theme .glass-dock-divider {
+  flex: 0 0 1px;
+  align-self: stretch;
+  margin: 6px 4px;
+  background: var(--glass-line);
+}
+
+@media (max-width: 680px) {
+  .glass-theme {
+    --glass-dock-space: 96px;
+  }
+  .glass-theme .glass-stage > .glass-toolbar {
+    border-radius: 24px;
+  }
+  .glass-theme .glass-service-pills {
+    flex-wrap: nowrap;
+    margin-inline: -4px;
+    padding: 2px 4px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .glass-theme .glass-pill {
+    flex: 0 0 auto;
+  }
+  .glass-theme .glass-card {
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    grid-template-areas:
+      "identity timing menu"
+      "code code code";
+    padding: 10px 6px 8px 14px;
+  }
+  .glass-theme .glass-card .glass-service-mark {
+    top: 28px;
+    left: 14px;
+  }
+  .glass-theme .glass-account-identity {
+    padding-left: 50px;
+  }
+  .glass-theme .glass-codes {
+    justify-content: space-between;
+    padding-left: 40px;
+  }
+  .glass-theme .glass-expiry {
+    width: 76px;
+    padding-inline: 0;
+  }
+  .glass-theme[data-density="compact"] .glass-card {
+    padding: 6px 6px 4px 14px;
+  }
+  .glass-theme[data-density="compact"] .glass-card .glass-copy-code {
+    min-height: 40px;
+  }
+  /* Five equal cells span the screen; a long label wraps to a second line
+     instead of pushing the last entry off the edge. */
+  .glass-theme .glass-dock {
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 2px;
+    width: auto;
+    max-width: none;
+    padding: 6px;
+    overflow: visible;
+    transform: none;
+  }
+  .glass-theme .glass-dock-divider {
+    display: none;
+  }
+  .glass-theme .glass-dock .glass-button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 6px 2px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Copying presses the card, like the built-in view. The card copies from anywhere but
+   its menu and other controls (copyFromCard), so those do not press it. */
+.glass-theme
+  .glass-card:active:not(
+    :has(
+      .glass-account-menu :active,
+      :is(
+        a,
+        input,
+        select,
+        textarea,
+        label,
+        button:not([data-action="copy"], [data-action="next"])
+      ):active
+    )
+  ) {
+  outline: var(--glass-focus);
+  outline-offset: 1px;
+}
+
+/* The browser's tap highlight is a square over rounded controls; pressing
+   shows the control's own hover look instead (@media (hover: none) twins). */
+.glass-theme {
+  -webkit-tap-highlight-color: transparent;
+}
